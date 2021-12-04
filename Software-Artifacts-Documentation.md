@@ -112,6 +112,6 @@ This is a summary and meaning of different directories. For more information, pl
 
   - `.flake8`
 
-    Python linter that is used for the backend code.
+    Python linter configuration that is used for the backend code.
 
 For an overview diagram over the software architecture, please have a look at the **Documentation** page in the *Planning Documents* which are located in `./Deliverables/` .
