@@ -10,9 +10,9 @@ This is a summary and meaning of different directories. For more information, pl
 
 * ./backend/
 
-  Home for the application server management and service provision. Includes periodic server tasks, database, automatization for deployment and configuration.
+  Home for the application server management and service configuration. Includes periodic server tasks, database, automatization for deployment and configuration.
 
-  * cronjobs
+  * cronjob-docker
 
     Scripts supposed to run periodically on the server.
 
@@ -22,33 +22,33 @@ This is a summary and meaning of different directories. For more information, pl
 
       You can also call this script manually, to initialize the database documents at deployment. The provided README explains environment variables required as arguments.
 
-  * database-collection-schemas/
+  * configuration/
 
-    Its content indirectly describes database document formats which are grouped into so called "*collection*"s. These collections are initialized by python scripts during deployment. For example, it (indirectly) contains the document format for wallet and announcement information. These need to be initialized for announcements and wallets to work. Whenever it will call the python scripts, a new eponymous collection is created in Appwrite.
+    Includes a python script which is used for setting up the appwrite project. It automatically registers the initial teams with admin or user roles plus database collections. The script needs to be called to predefine Admins for the project. Otherwise some frontend functionality cannot be used which requires Admin privileges.
 
-  * python_init_script/
+    - configure_appwrite.py
 
-    Includes a python script which is used for setting up the appwrite project. It automatically registers the initial teams with admin or user roles. These scripts need to be called to define Admins for the project. Otherwise some frontend functionality cannot be used which requires Admin privileges.
+      Its content indirectly describes database document formats which are grouped into so called "*collection*"s. These collections are initialized by this python script during deployment. Part of it is the announcement, blockchain ABI and NFT Drop schema. These need to be initialized for announcement and NFT Drop features to work. Whenever it will call the python scripts, a new eponymous collection is created in Appwrite.
 
   * setup_appwrite
 
-    Saves generic configuration for deployment. It includes automation scripts for initializing the Appwrite project and admin accounts via API commands and via the Appwrite Web Console using hardcoded DOM element paths as CSS selectors with pupeteer (which not easily maintainable and could need improvement).
+    Only inteded for System tests. Got kind of obsolete with the Cypress tests in the `frontend` folder. It includes automation scripts for initializing the Appwrite project and admin accounts via API commands and via the Appwrite Web Console using hardcoded DOM element paths as CSS selectors with pupeteer (which is quite unstable, therefore we switchedd to Cypress).
 
     * integration_tests
 
-      Was intended to provide system tests. This can be easily removed. Since it uses pupeteer and hardcoded CSS selectors, the only example test is completely unreliable and most likely will fail at the moment since the frontend changed often.
+      Was intended to provide system tests. This could be easily removed. Since it uses pupeteer and hardcoded CSS selectors, the only example test is likely unreliable and most likely will fail at the moment since the frontend changed often.
 
 * ./blockchain/
 
   Hosts code written in Solidity which is executed as smart contracts in the blockchain (Ethereum). Also contains JavaScript for deploying the Solidity code.
 
-  Remix has been used for deployment of Smart Contracts, Truffle for testing.
+  For more details, see the README.md there.
 
 * ./Deliverables/
 
-  Contains a sprint history of the planning documents and Kanban board. The Planning Documents contain organizational but also definitional matters. For example a glossary can be found in the Planning Documents.
+  Contains a sprint history of the planning documents and Kanban board, our homework. The Planning Documents contain organizational but also definitional matters. For example a glossary can be found in the Planning Documents.
 
-  Provide some traceability for this project together with the documentation.
+  This directory provides some traceability for this project together with the documentation.
 
 * ./Documentation/
 
